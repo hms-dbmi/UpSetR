@@ -58,6 +58,12 @@
 #' @param set_size.numbers_size If set_size.show is TRUE, adjust the size of the numbers
 #' @param set_size.scale_max Increase the maximum of set size scale
 #' @details Visualization of set data in the layout described by Lex and Gehlenborg in \url{https://www.nature.com/articles/nmeth.3033}.
+#'
+#' Each bar counts one exact membership pattern among the plotted sets. For
+#' example, when A, B and C are plotted, the A-and-B bar counts members of A and B
+#' that are absent from C. Members of all three sets appear in the A-and-B-and-C
+#' bar. The sum of those two frequencies is \code{length(intersect(A, B))}.
+#'
 #' UpSet also allows for visualization of queries on intersections and elements, along with custom queries queries implemented using
 #' Hadley Wickham's apply function. To further analyze the data contained in the intersections, the user may select additional attribute plots
 #' to be displayed alongside the UpSet plot. The user also has the the ability to pass their own plots into the function to further analyze
