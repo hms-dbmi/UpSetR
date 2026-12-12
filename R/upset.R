@@ -41,7 +41,9 @@
 #' @param shade.color Color of row shading in matrix
 #' @param shade.alpha Transparency of shading in matrix
 #' @param matrix.dot.alpha Transparency of the empty intersections points in the matrix
-#' @param empty.intersections Additionally display empty sets up to nintersects
+#' @param empty.intersections Use \code{"on"} to display zero-count intersections
+#'   up to \code{nintersects}. Automatic selection includes only observed
+#'   intersections with \code{"off"} or \code{NULL} (the default).
 #' @param color.pal Color palette for attribute plots
 #' @param boxplot.summary Boxplots representing the distribution of a selected attribute for each intersection. Select attributes by entering a character vector of attribute names (e.g. c("Name1", "Name2")).
 #'        The maximum number of attributes that can be entered is 2.
