@@ -123,7 +123,9 @@ See examples section on how to do this.}
 
 \item{matrix.dot.alpha}{Transparency of the empty intersections points in the matrix}
 
-\item{empty.intersections}{Additionally display empty sets up to nintersects}
+\item{empty.intersections}{Use \code{"on"} to display zero-count intersections
+up to \code{nintersects}. Automatic selection includes only observed
+intersections with \code{"off"} or \code{NULL} (the default).}
 
 \item{color.pal}{Color palette for attribute plots}
 
