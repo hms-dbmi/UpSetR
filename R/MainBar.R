@@ -38,6 +38,7 @@ Counter <- function(data, num_sets, start_col, name_of_sets, nintersections, mba
       logic <- decrease[i]
       Freqs <- Freqs[order(Freqs[ , order_cols[i]], decreasing = logic), ]
     }
+    Freqs <- Cutoff_by_degree(Freqs, cut)
   }
   #Aggregation by sets
   else if(tolower(aggregate) == "sets")

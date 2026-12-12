@@ -122,6 +122,20 @@ Get_aggregates <- function(data, num_sets, order_mat, cut){
   return(set_agg)
 }
 
+## Keep the first intersections within each degree in the current order
+Cutoff_by_degree <- function(data, cut) {
+  if (is.null(cut)) {
+    return(data)
+  }
+  if (!is.numeric(cut) || length(cut) != 1L || !is.finite(cut) ||
+      cut < 1 || cut != floor(cut)) {
+    stop("'cutoff' must be a positive whole number when grouping by degree")
+  }
+
+  positions <- ave(seq_len(nrow(data)), data$degree, FUN = seq_along)
+  data[positions <= cut, , drop = FALSE]
+}
+
 ## Creates data set to overlay main bar plot and matrix plot with intersection queries
 OverlayEdit <- function(data1, data2, start_col, num_sets, intersects, exp, inter_color){
   end_col <- as.numeric(((start_col + num_sets) -1))

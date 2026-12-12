@@ -107,7 +107,9 @@ will be the specific intersections listed.}
 
 \item{group.by}{How the data should be grouped ("degree" or "sets")}
 
-\item{cutoff}{The number of intersections from each set (to cut off at) when aggregating by sets}
+\item{cutoff}{The maximum number of intersections per set or degree.
+For degree grouping, use a positive whole number. The cutoff keeps the
+first intersections in the requested order.}
 
 \item{queries}{Unified query of intersections, elements, and custom row functions. Entered as a list that contains a list of
 queries. query is the type of query being conducted. params are the parameters of the query (if any). color is the color of the points on the
