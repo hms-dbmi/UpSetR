@@ -45,6 +45,7 @@ specific_intersections <- function(data, first.col, last.col, intersections, ord
       logic <- decrease[i]
       Freqs <- Freqs[order(Freqs[ , order_cols[i]], decreasing = logic), ]
     }
+    Freqs <- Cutoff_by_degree(Freqs, cut)
   }
   #Aggregation by sets
   else if(tolower(aggregate) == "sets")
