@@ -1,6 +1,7 @@
 Release v1.4.0
 
 - Allow custom y-axis label and scale
+- Use integer ticks on linear intersection size axes (#236)
 - Keep spaces in set names when filling empty intersections
 - fixed bug for single set (degree of 1) intersection query when using fromExpression
 - Changed point shape to 16
