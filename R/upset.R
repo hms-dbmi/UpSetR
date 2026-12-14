@@ -36,7 +36,8 @@
 #'        queries. query is the type of query being conducted. params are the parameters of the query (if any). color is the color of the points on the
 #'        plot that will represent the query. If no color is selected one will be provided automatically. active takes TRUE or FALSE, and if
 #'        TRUE, it will overlay the bars present  with the results from the query. If FALSE a tick mark will indicate the intersection size.
-#'        See examples section on how to do this.
+#'        Set the same `query.name` and `color` on multiple queries to give
+#'        them one legend entry. See examples section on how to do this.
 #' @param query.legend Position query legend on top or bottom of UpSet plot
 #' @param shade.color Color of row shading in matrix
 #' @param shade.alpha Transparency of shading in matrix

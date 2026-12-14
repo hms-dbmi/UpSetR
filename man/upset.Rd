@@ -113,7 +113,8 @@ will be the specific intersections listed.}
 queries. query is the type of query being conducted. params are the parameters of the query (if any). color is the color of the points on the
 plot that will represent the query. If no color is selected one will be provided automatically. active takes TRUE or FALSE, and if
 TRUE, it will overlay the bars present  with the results from the query. If FALSE a tick mark will indicate the intersection size.
-See examples section on how to do this.}
+Set the same \code{query.name} and \code{color} on multiple queries to give
+them one legend entry. See examples section on how to do this.}
 
 \item{query.legend}{Position query legend on top or bottom of UpSet plot}
 
