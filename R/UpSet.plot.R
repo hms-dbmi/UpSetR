@@ -17,11 +17,16 @@ Make_base_plot <- function(Main_bar_plot, Matrix_plot, Size_plot, labels, hratio
   Set_data <- Set_data[which(rowSums(Set_data[ ,start_col:end_col]) != 0), ]
   Main_bar_plot$widths <- Matrix_plot$widths
   Matrix_plot$heights <- Size_plot$heights
+  # Use the same row split for the matrix and the panels beside it.
+  Size_plot <- arrangeGrob(grid::nullGrob(), Size_plot, heights = hratios)
   if(!is.null(set_metadata)){
     ncols <- 0
     for(i in 1:length(set_metadata_plots)){
       ncols <- ncols + set_metadata$plots[[i]]$assign
-      set_metadata_plots[[i]]$heights <- Size_plot$heights
+      set_metadata_plots[[i]]$heights <- Matrix_plot$heights
+      set_metadata_plots[[i]] <- arrangeGrob(
+        grid::nullGrob(), set_metadata_plots[[i]], heights = hratios
+      )
     }
     set_metadata$ncols <- ncols
   }
@@ -34,11 +39,10 @@ Make_base_plot <- function(Main_bar_plot, Matrix_plot, Size_plot, labels, hratio
     }
   }
 
-  size_plot_height <- (((hratios[1])+0.01)*100)
   if((hratios[1] > 0.7 || hratios[1] < 0.3) ||
      (hratios[2] > 0.7 || hratios[2] < 0.3)) warning("Plot might be out of range if ratio > 0.7 or < 0.3")
   if(is.null(attribute_plots) && is.null(boxplot)){
-    NoAttBasePlot(legend, size_plot_height, Main_bar_plot, Matrix_plot, hratios, Size_plot, query_legend,
+    NoAttBasePlot(legend, Main_bar_plot, Matrix_plot, hratios, Size_plot, query_legend,
                   set_metadata, set_metadata_plots, newpage=newpage)
   }
   else if(!is.null(attribute_plots) && is.null(boxplot)){
@@ -46,11 +50,11 @@ Make_base_plot <- function(Main_bar_plot, Matrix_plot, Size_plot, labels, hratio
     #      for(i in seq_along(plots)){
     #        attribute_plots$plots[[i]]$plot <- plots[[i]]
     #      }
-    BaseCustomPlot(attribute_plots, plots, position, size_plot_height, Main_bar_plot, Matrix_plot, Size_plot,
+    BaseCustomPlot(attribute_plots, plots, position, Main_bar_plot, Matrix_plot, Size_plot,
                    hratios, legend, query_legend, set_metadata, set_metadata_plots, newpage=newpage)
   }
   else if(!is.null(boxplot) && is.null(attribute_plots)){
-    BaseBoxPlot(boxplot, position, size_plot_height, Main_bar_plot, Matrix_plot, Size_plot,
+    BaseBoxPlot(boxplot, position, Main_bar_plot, Matrix_plot, Size_plot,
                 hratios, set_metadata, set_metadata_plots, newpage=newpage)
   }
 }
@@ -61,7 +65,7 @@ vplayout <- function(x,y){
 }
 
 ## Generates UpSet plot with boxplots representing distributions of attributes
-BaseBoxPlot <- function(box_plot, position, size_plot_height, Main_bar_plot, Matrix_plot,
+BaseBoxPlot <- function(box_plot, position, Main_bar_plot, Matrix_plot,
                         Size_plot, hratios, set_metadata, set_metadata_plots, newpage){
 
   if(length(box_plot) > 2){
@@ -80,14 +84,12 @@ BaseBoxPlot <- function(box_plot, position, size_plot_height, Main_bar_plot, Mat
   }
   if((!is.null(position)) && (position != tolower("bottom"))){
     if(length(box_plot)==1){
-      size_plot_height <- (size_plot_height + 35)
       bar_top <- 36
       matrix_bottom <- 135
       att_top <- 10
       att_bottom <- 35
     }
     else if(length(box_plot) == 2){
-      size_plot_height <- (size_plot_height + 50)
       bar_top <- 51
       matrix_bottom <- 150
       att_top <- 15
@@ -122,9 +124,9 @@ BaseBoxPlot <- function(box_plot, position, size_plot_height, Main_bar_plot, Mat
   pushViewport(vp)
   grid.draw(arrangeGrob(Main_bar_plot, Matrix_plot, heights = hratios))
   popViewport()
-  vp = vplayout(size_plot_height:matrix_bottom, size_bar_left:size_bar_right)
+  vp = vplayout(bar_top:matrix_bottom, size_bar_left:size_bar_right)
   pushViewport(vp)
-  grid.draw(arrangeGrob(Size_plot))
+  grid.draw(Size_plot)
   popViewport()
   if(!is.null(set_metadata)){
     for(i in 1:length(set_metadata_plots)){
@@ -137,9 +139,9 @@ BaseBoxPlot <- function(box_plot, position, size_plot_height, Main_bar_plot, Mat
         metadata_right <- set_metadata$plots[[i]]$assign
       }
 
-      vp = vplayout(size_plot_height:matrix_bottom, metadata_left:metadata_right)
+      vp = vplayout(bar_top:matrix_bottom, metadata_left:metadata_right)
       pushViewport(vp)
-      grid.draw(arrangeGrob(set_metadata_plots[[i]]))
+      grid.draw(set_metadata_plots[[i]])
       popViewport()
     }
   }
@@ -156,7 +158,7 @@ BaseBoxPlot <- function(box_plot, position, size_plot_height, Main_bar_plot, Mat
 }
 
 ## Generates UpSet plot when no attributes are selected to be plotted
-NoAttBasePlot <- function(legend, size_plot_height, Main_bar_plot, Matrix_plot, hratios,
+NoAttBasePlot <- function(legend, Main_bar_plot, Matrix_plot, hratios,
                           Size_plot, query_legend, set_metadata, set_metadata_plots, newpage){
   top <- 1
   bottom <- 100
@@ -166,7 +168,6 @@ NoAttBasePlot <- function(legend, size_plot_height, Main_bar_plot, Matrix_plot, 
       bottom <- 102
       legend_top <- 1
       legend_bottom <- 3
-      size_plot_height <-(size_plot_height + 2)
     }
     else if(query_legend == tolower("bottom")){
       legend_top <- 101
@@ -205,9 +206,9 @@ NoAttBasePlot <- function(legend, size_plot_height, Main_bar_plot, Matrix_plot, 
   pushViewport(vp)
   grid.draw(arrangeGrob(Main_bar_plot, Matrix_plot, heights = hratios))
   popViewport()
-  vp = vplayout(size_plot_height:bottom, size_bar_left:size_bar_right)
+  vp = vplayout(top:bottom, size_bar_left:size_bar_right)
   pushViewport(vp)
-  grid.draw(arrangeGrob(Size_plot))
+  grid.draw(Size_plot)
   popViewport()
   if(!is.null(set_metadata)){
     for(i in 1:length(set_metadata_plots)){
@@ -220,9 +221,9 @@ NoAttBasePlot <- function(legend, size_plot_height, Main_bar_plot, Matrix_plot, 
         metadata_right <- set_metadata$plots[[i]]$assign
       }
 
-      vp = vplayout(size_plot_height:bottom, metadata_left:metadata_right)
+      vp = vplayout(top:bottom, metadata_left:metadata_right)
       pushViewport(vp)
-      grid.draw(arrangeGrob(set_metadata_plots[[i]]))
+      grid.draw(set_metadata_plots[[i]])
       popViewport()
     }
   }
@@ -235,7 +236,7 @@ NoAttBasePlot <- function(legend, size_plot_height, Main_bar_plot, Matrix_plot, 
 }
 
 ## Function that plots out the list of plots generated from custom plot input
-BaseCustomPlot <- function(attribute_plots, plots, position, size_plot_height, Main_bar_plot, Matrix_plot,
+BaseCustomPlot <- function(attribute_plots, plots, position, Main_bar_plot, Matrix_plot,
                            Size_plot, hratios, legend, q_legend, set_metadata, set_metadata_plots, newpage){
   bar_top <- 1
   matrix_bottom <- 100
@@ -272,9 +273,9 @@ BaseCustomPlot <- function(attribute_plots, plots, position, size_plot_height, M
   pushViewport(vp)
   grid.draw(arrangeGrob(Main_bar_plot, Matrix_plot, heights = hratios))
   popViewport()
-  vp = vplayout(size_plot_height:matrix_bottom, size_bar_left:size_bar_right)
+  vp = vplayout(bar_top:matrix_bottom, size_bar_left:size_bar_right)
   pushViewport(vp)
-  grid.draw(arrangeGrob(Size_plot))
+  grid.draw(Size_plot)
   popViewport()
   if(!is.null(set_metadata)){
     for(i in 1:length(set_metadata_plots)){
@@ -287,9 +288,9 @@ BaseCustomPlot <- function(attribute_plots, plots, position, size_plot_height, M
         metadata_right <- set_metadata$plots[[i]]$assign
       }
 
-      vp = vplayout(size_plot_height:matrix_bottom, metadata_left:metadata_right)
+      vp = vplayout(bar_top:matrix_bottom, metadata_left:metadata_right)
       pushViewport(vp)
-      grid.draw(arrangeGrob(set_metadata_plots[[i]]))
+      grid.draw(set_metadata_plots[[i]])
       popViewport()
     }
   }
