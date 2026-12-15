@@ -140,7 +140,8 @@ a custom ggplot and the x and y aesthetics for the function. ncols is the number
 \item{scale.sets}{The scale to be used for the set sizes. Options: "identity", "log10", "log2"}
 
 \item{text.scale}{Numeric, value to scale the text sizes, applies to all axis labels, tick labels, and numbers above bar plot. Can be a universal scale, or a vector containing individual scales
-in the following format: c(intersection size title, intersection size tick labels, set size title, set size tick labels, set names, numbers above bars)}
+in the following format: c(intersection size title, intersection size tick labels, set size title, set size tick labels, set names, numbers above bars).
+A universal scale also scales axis text on set metadata histograms.}
 
 \item{set_size.angles}{Numeric, angle to rotate the set size plot x-axis text}
 

@@ -1,4 +1,4 @@
-Make_set_metadata_plot <- function(set.metadata, set_names){
+Make_set_metadata_plot <- function(set.metadata, set_names, text_scale){
   metadata <- as.data.frame(set.metadata$data)
   metadata_columns <- colnames(metadata)
   metadata_columns[1] <- "sets"
@@ -33,7 +33,8 @@ Make_set_metadata_plot <- function(set.metadata, set_names){
       colors <- NULL
     }
     if(set.metadata$plots[[i]]$type == "hist"){
-      metadata_plot[[i]] <- metadataHist(metadata, set.metadata$plots[[i]]$column, colors)
+      metadata_plot[[i]] <- metadataHist(metadata, set.metadata$plots[[i]]$column, colors,
+                                         text_scale)
       metadata_plot[[i]] <- ggplot_gtable(ggplot_build(metadata_plot[[i]]))
     }
     if(set.metadata$plots[[i]]$type == "heat"){

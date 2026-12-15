@@ -1,5 +1,5 @@
 ## Set metadata plot functions
-metadataHist <- function(metadata, y_data, colors){
+metadataHist <- function(metadata, y_data, colors, text_scale){
   colnum <- match(y_data, names(metadata))
   names(metadata)[colnum] <- "current"
   if(is.numeric(metadata$current) == FALSE){
@@ -24,8 +24,8 @@ metadataHist <- function(metadata, y_data, colors){
                                 expand = c(0,0))
            + theme(panel.background = element_rect("white"),
                    plot.margin=unit(c(0,0,0,0), "lines"),
-                   axis.title.x = element_text(size = 8.3),
-                   axis.text.x = element_text(size = 7),
+                   axis.title.x = element_text(size = 8.3 * text_scale),
+                   axis.text.x = element_text(size = 7 * text_scale),
                    axis.line = element_line(colour = "gray0"),
                    axis.line.y = element_blank(),
                    axis.line.x = element_line(colour = "gray0", size = 0.3),
