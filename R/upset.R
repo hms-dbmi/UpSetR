@@ -52,7 +52,8 @@
 #' @param scale.intersections The scale to be used for the intersection sizes. Options: "identity", "log10", "log2"
 #' @param scale.sets The scale to be used for the set sizes. Options: "identity", "log10", "log2"
 #' @param text.scale Numeric, value to scale the text sizes, applies to all axis labels, tick labels, and numbers above bar plot. Can be a universal scale, or a vector containing individual scales
-#'        in the following format: c(intersection size title, intersection size tick labels, set size title, set size tick labels, set names, numbers above bars)
+#'        in the following format: c(intersection size title, intersection size tick labels, set size title, set size tick labels, set names, numbers above bars).
+#'        A universal scale also scales axis text on set metadata histograms.
 #' @param set_size.angles Numeric, angle to rotate the set size plot x-axis text
 #' @param set_size.show Logical, display the set sizes on the set size bar chart
 #' @param set_size.numbers_size If set_size.show is TRUE, adjust the size of the numbers
@@ -244,7 +245,8 @@ upset <- function(data, nsets = 5, nintersects = 40, sets = NULL, keep.order = F
 
   if(is.null(set.metadata) == F){
     ShadingData <- get_shade_groups(set.metadata, Set_names, Matrix_layout, shade.alpha)
-    output <- Make_set_metadata_plot(set.metadata, Set_names)
+    metadata_text_scale <- if (length(text.scale) == 1L) text.scale else 1
+    output <- Make_set_metadata_plot(set.metadata, Set_names, metadata_text_scale)
     set.metadata.plots <- output[[1]]
     set.metadata <- output[[2]]
 
