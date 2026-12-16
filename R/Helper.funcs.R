@@ -39,6 +39,16 @@ FindStartEnd <- function(data){
       next
     }
   }
+  ## Fall back to logical indicators when no numeric set columns were found.
+  if(length(startend) == 0L){
+    logical_sets <- which(vapply(seq_len(ncol(data)), function(i){
+      column <- data[, i]
+      is.logical(column) && any(column, na.rm = TRUE)
+    }, logical(1)))
+    if(length(logical_sets) > 0L){
+      startend <- range(logical_sets)
+    }
+  }
   return(startend)
 }
 
