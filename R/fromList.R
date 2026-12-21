@@ -9,7 +9,11 @@
 #' fromList(list(up = c("gene-A", NA), down = c("gene-B", NA)), na.rm = TRUE)
 #' @export 
 fromList <- function(input, na.rm = FALSE){
-  elements <- unique(unlist(input))
+  # Flatten factors by label when the list contains other vector types.
+  element_vectors <- lapply(input, function(x) {
+    if (is.factor(x)) as.character(x) else x
+  })
+  elements <- unique(unlist(element_vectors))
   if (na.rm) {
     elements <- elements[!is.na(elements)]
   }
