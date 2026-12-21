@@ -4,14 +4,20 @@
 \alias{fromList}
 \title{List of named vectors to UpSetR converter}
 \usage{
-fromList(input)
+fromList(input, na.rm = FALSE)
 }
 \arguments{
 \item{input}{A list of named vectors to be converted to a data frame compatible with UpSetR}
+
+\item{na.rm}{If \code{TRUE}, omit missing values from the sets. By default, \code{NA}
+counts as a set element.}
 }
 \description{
 A function to convert a list of named vectors to a data frame compatible with UpSetR.
 }
 \note{
 See "Basic Usage" vignette for an example on how to use this function in UpSetR.
+}
+\examples{
+fromList(list(up = c("gene-A", NA), down = c("gene-B", NA)), na.rm = TRUE)
 }
