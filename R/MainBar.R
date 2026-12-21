@@ -13,6 +13,14 @@ Counter <- function(data, num_sets, start_col, name_of_sets, nintersections, mba
   }
   Freqs <- data.frame(count(data[ ,as.integer(temp_data)]))
   colnames(Freqs)[1:num_sets] <- name_of_sets
+  if (identical(empty_intersects, "on") && tolower(aggregate) == "degree" &&
+      identical(order_mat, "freq") && isTRUE(decrease[1L])) {
+    bounded_freqs <- bounded_empty_intersections(Freqs, num_sets, nintersections)
+    if (!is.null(bounded_freqs)) {
+      Freqs <- bounded_freqs
+      empty_intersects <- NULL
+    }
+  }
   #Adds on empty intersections if option is selected
   if(is.null(empty_intersects) == F){
     empty <- rep(list(c(0,1)), times = num_sets)
@@ -57,6 +65,39 @@ Counter <- function(data, num_sets, start_col, name_of_sets, nintersections, mba
   Freqs <- Freqs[1:nintersections, ]
   Freqs <- na.omit(Freqs)
   return(Freqs)
+}
+
+# In descending frequency order, zero counts follow all observed intersections.
+bounded_empty_intersections <- function(freqs, num_sets, limit) {
+  if (num_sets < 2L || num_sets > 30L || anyDuplicated(names(freqs)) ||
+      length(limit) != 1L || !is.numeric(limit) || !is.finite(limit) ||
+      limit < 1 || limit != floor(limit)) {
+    return(NULL)
+  }
+
+  membership <- freqs[seq_len(num_sets)]
+  binary <- vapply(membership, function(x) {
+    is.vector(x, mode = "numeric") && all(x %in% c(0, 1))
+  }, logical(1L))
+  if (!all(binary)) return(NULL)
+
+  # These masks follow the row order of expand.grid(), with the first set varying fastest.
+  powers <- 2^(seq_len(num_sets) - 1L)
+  observed <- as.vector(as.matrix(membership) %*% powers)
+  needed <- max(0, limit - sum(observed != 0))
+
+  # The full empty grid would promote integer membership and frequency columns to doubles.
+  freqs[] <- lapply(freqs, as.numeric)
+  if (needed == 0) return(freqs)
+
+  # At most length(observed) positions can be occupied in this prefix.
+  last <- min(2^num_sets - 1, length(observed) + needed)
+  masks <- head(setdiff(seq_len(last), observed), needed)
+  empty <- data.frame(lapply(powers, function(bit) (masks %/% bit) %% 2))
+  names(empty) <- names(membership)
+  empty$freq <- rep(0, length(masks))
+  rownames(empty) <- as.integer(nrow(freqs) + masks + 1)
+  rbind(freqs, empty)
 }
 
 ## Generate main bar plot
