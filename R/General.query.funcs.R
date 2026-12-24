@@ -77,7 +77,7 @@ GuideGenerator <- function(queries, palette) {
     }
   }
   guide <- cbind(numbers, colors)
-  return(as.data.frame(guide))
+  return(unique(as.data.frame(guide)))
 }
 
 ## Make plot of that legend using legend data
