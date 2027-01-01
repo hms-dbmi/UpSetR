@@ -11,15 +11,18 @@ fromExpression <- function(input){
   sets <- unique(unlist(intersections))
   data <- na.omit(data.frame(matrix(NA, ncol = length(sets))))
   names(data) <- sets
-  counts <- lapply(input, function(x) unlist(x))
-  names(counts[[1]]) <- NULL
-  counts[[1]] <- as.numeric(counts[[1]])
-  
+  counts <- unlist(input)
+  if (is.factor(counts)) counts <- as.character(counts)
+  counts <- as.numeric(counts)
+  if (any(!is.finite(counts) | counts < 0 | counts != trunc(counts))) {
+    stop("Intersection counts must be finite, non-negative whole numbers.")
+  }
+
   for(i in seq(intersections)) {
     cols <- match(names(data), intersections[[i]])
     cols[!is.na(cols)] <- 1
     cols[is.na(cols)] <- 0
-    cols <- rep(cols, times = counts[[1]][i])
+    cols <- rep(cols, times = counts[i])
     cols <- matrix(cols, ncol = length(sets), byrow = T)
     cols <- data.frame(cols)
     names(cols) <- sets
